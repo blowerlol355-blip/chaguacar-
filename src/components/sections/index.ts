@@ -1,0 +1,8 @@
+export { Header } from "./Header"
+export { Hero } from "./Hero"
+export { Services } from "./Services"
+export { Gallery } from "./Gallery"
+export { About } from "./About"
+export { Contact } from "./Contact"
+export { InstagramFeed } from "./InstagramFeed"
+export { Footer } from "./Footer"
