@@ -1,11 +1,9 @@
-"use client"
-
-import { motion } from "framer-motion"
 import NextImage from "next/image"
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/animations"
 import { Instagram, Youtube, MessageSquare, Heart, Share2, ExternalLink, Settings, Wrench, Truck, CheckCircle, Search, RotateCcw, Settings as SettingsIcon } from "lucide-react"
 import { TikTokIcon } from "@/components/icons/TikTok"
 import { cn } from "@/lib/utils"
+import { SITE_URL, business, whatsappUrl } from "@/lib/business"
 
 const instagramPosts = [
   {
@@ -77,11 +75,24 @@ const highlights = [
   { icon: SettingsIcon, title: "Mantenimiento", desc: "ATF + filtro cada 40-60k km", color: "from-yellow-600 to-yellow-700" },
 ]
 
+const instagramProfileUrl = business.social.instagram
+
+/** Enlace para compartir una publicación por WhatsApp. */
+function sharePostUrl(title: string) {
+  return `https://wa.me/?text=${encodeURIComponent(
+    `${title} - ${business.name}, taller de cajas automáticas en Caracas. ${SITE_URL}`
+  )}`
+}
+
+/** Enlace para preguntarle al taller por una publicación concreta. */
+function askAboutPostUrl(title: string) {
+  return whatsappUrl(`Hola, vi la publicación "${title}" y necesito información`)
+}
+
 export function InstagramFeed() {
-  const instagramUrl = "https://instagram.com/chaguacarsexpress"
-  const tiktokUrl = "https://www.tiktok.com/@chaguacars"
-  const youtubeUrl = "https://www.youtube.com/@servicioschaguacarsexpress3727"
-  const whatsappUrl = "https://wa.me/584142435537?text=Hola%2C%20vi%20su%20publicaci%C3%B3n%20en%20Instagram%20y%20necesito%20informaci%C3%B3n"
+  const instagramUrl = business.social.instagram
+  const tiktokUrl = business.social.tiktok
+  const youtubeUrl = business.social.youtube
 
   return (
     <section id="instagram" className="py-20 lg:py-32 bg-background relative overflow-hidden">
@@ -90,15 +101,10 @@ export function InstagramFeed() {
       
       <div className="container mx-auto px-4 relative z-10">
         <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-100 text-yellow-800 text-sm font-medium border border-yellow-200 mb-4"
-          >
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-100 text-yellow-800 text-sm font-medium border border-yellow-200 mb-4">
             <Instagram className="w-4 h-4" />
             Síguenos en @chaguacarsexpress
-          </motion.div>
+          </div>
           <h2 className="text-4xl lg:text-5xl font-bold text-white leading-tight">
             Trabajos reales, <span className="bg-gradient-to-r from-blue-400 via-yellow-400 to-blue-300 bg-clip-text text-transparent">resultados reales</span>
           </h2>
@@ -111,16 +117,15 @@ export function InstagramFeed() {
           {highlights.map((highlight, index) => (
             <StaggerItem key={highlight.title} delay={index * 0.05}>
               <ScrollReveal direction="up" delay={index * 0.1}>
-                <motion.div
-                  whileHover={{ scale: 1.02, y: -4 }}
-                  className="group relative p-6 bg-card rounded-2xl border border-border hover:border-yellow-200 hover:shadow-xl transition-all duration-300 overflow-hidden h-full"
+                <div
+                  className="group relative p-6 bg-card rounded-2xl border border-border hover:border-yellow-200 hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 overflow-hidden h-full"
                 >
                   <div className={cn("w-14 h-14 rounded-xl flex items-center justify-center mb-4 bg-gradient-to-br", highlight.color)}>
                     <highlight.icon className="w-7 h-7 text-white" />
                   </div>
                   <h3 className="font-semibold text-gray-900 group-hover:text-yellow-600 transition-colors">{highlight.title}</h3>
                   <p className="text-sm text-gray-600 mt-1">{highlight.desc}</p>
-                </motion.div>
+                </div>
               </ScrollReveal>
             </StaggerItem>
           ))}
@@ -130,9 +135,8 @@ export function InstagramFeed() {
           {instagramPosts.map((post, index) => (
             <StaggerItem key={post.id} delay={index * 0.05}>
               <ScrollReveal direction="up" delay={index * 0.1}>
-                <motion.article
-                  whileHover={{ y: -8 }}
-                  className="group relative bg-card rounded-2xl overflow-hidden border border-border hover:border-yellow-200 hover:shadow-2xl transition-all duration-500"
+                <article
+                  className="group relative bg-card rounded-2xl overflow-hidden border border-border hover:border-yellow-200 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <NextImage
@@ -146,32 +150,41 @@ export function InstagramFeed() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     
                     <div className="absolute inset-0 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300">
+                      {/*
+                        Antes eran <button>. Los dos primeros no tenían ninguna
+                        acción asociada, así que no hacían nada al pulsarlos, y
+                        el tercero abría WhatsApp con JavaScript. Ahora los tres
+                        son enlaces reales: funcionan sin JavaScript, se pueden
+                        abrir en otra pestaña y el teclado los recorre bien.
+                      */}
                       <div className="flex gap-3 p-4">
-                        <motion.button
-                          whileHover={{ scale: 1.1 }}
-                          whileTap={{ scale: 0.9 }}
-                          className="w-12 h-12 bg-yellow-500/20 backdrop-blur-sm rounded-xl flex items-center justify-center border border-yellow-500/30"
-                          aria-label="Ver en Instagram"
+                        <a
+                          href={instagramProfileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-12 h-12 bg-yellow-500/20 backdrop-blur-sm rounded-xl flex items-center justify-center border border-yellow-500/30 transition-transform duration-200 hover:scale-110 active:scale-90"
+                          aria-label={`Ver "${post.title}" en Instagram`}
                         >
                           <ExternalLink className="w-5 h-5" />
-                        </motion.button>
-                        <motion.button
-                          whileHover={{ scale: 1.1 }}
-                          whileTap={{ scale: 0.9 }}
-                          className="w-12 h-12 bg-yellow-500/20 backdrop-blur-sm rounded-xl flex items-center justify-center border border-yellow-500/30"
-                          aria-label="Compartir"
+                        </a>
+                        <a
+                          href={sharePostUrl(post.title)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-12 h-12 bg-yellow-500/20 backdrop-blur-sm rounded-xl flex items-center justify-center border border-yellow-500/30 transition-transform duration-200 hover:scale-110 active:scale-90"
+                          aria-label={`Compartir "${post.title}" por WhatsApp`}
                         >
                           <Share2 className="w-5 h-5" />
-                        </motion.button>
-                        <motion.button
-                          whileHover={{ scale: 1.1 }}
-                          whileTap={{ scale: 0.9 }}
-                          className="w-12 h-12 bg-yellow-500 rounded-xl flex items-center justify-center"
-                          aria-label="WhatsApp directo"
-                          onClick={() => window.open(whatsappUrl, '_blank')}
+                        </a>
+                        <a
+                          href={askAboutPostUrl(post.title)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-12 h-12 bg-yellow-500 rounded-xl flex items-center justify-center transition-transform duration-200 hover:scale-110 active:scale-90"
+                          aria-label={`Consultar por WhatsApp sobre "${post.title}"`}
                         >
                           <MessageSquare className="w-5 h-5 text-blue-900" />
-                        </motion.button>
+                        </a>
                       </div>
                     </div>
 
@@ -209,39 +222,26 @@ export function InstagramFeed() {
                         <Instagram className="w-4 h-4 group-hover:rotate-12 transition-transform" />
                         @chaguacarsexpress
                       </a>
-                      <motion.span
-                        initial={{ opacity: 0, x: 10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.3 }}
-                        className="text-xs text-gray-400"
-                      >
+                      <span className="text-xs text-gray-400">
                         {post.likes} likes · {post.comments} comentarios
-                      </motion.span>
+                      </span>
                     </div>
                   </div>
-                </motion.article>
+                </article>
               </ScrollReveal>
             </StaggerItem>
           ))}
         </StaggerContainer>
 
         <ScrollReveal direction="up">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="relative bg-gradient-to-r from-blue-900 via-blue-700 to-yellow-600 rounded-3xl p-8 lg:p-12 text-white text-center overflow-hidden"
-          >
+          <div className="relative bg-gradient-to-r from-blue-900 via-blue-700 to-yellow-600 rounded-3xl p-8 lg:p-12 text-white text-center overflow-hidden">
             <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10" />
             <div className="absolute top-0 right-0 w-96 h-96 bg-yellow-500/20 rounded-full blur-3xl" />
             
             <div className="relative z-10 flex flex-col items-center gap-6 max-w-2xl mx-auto">
-              <motion.div
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="w-20 h-20 bg-yellow-500/20 backdrop-blur-sm rounded-2xl flex items-center justify-center"
-              >
+              <div className="w-20 h-20 bg-yellow-500/20 backdrop-blur-sm rounded-2xl flex items-center justify-center animate-scale-pulse">
                 <Instagram className="w-10 h-10 text-white" />
-              </motion.div>
+              </div>
               
               <div>
                 <h3 className="text-3xl lg:text-4xl font-bold mb-4">
@@ -282,7 +282,9 @@ export function InstagramFeed() {
                     <span>YouTube</span>
                   </a>
                   <a
-                    href={whatsappUrl}
+                    href={whatsappUrl(
+                      "Hola, vi su publicación en Instagram y necesito información"
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-semibold text-white bg-yellow-500/20 backdrop-blur-sm border border-yellow-500/30 rounded-lg hover:bg-yellow-500/30 transition-all duration-300"
@@ -293,7 +295,7 @@ export function InstagramFeed() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </ScrollReveal>
       </div>
     </section>

@@ -1,6 +1,3 @@
-"use client"
-
-import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ScrollReveal, StaggerContainer, StaggerItem, PulseGlow } from "@/components/animations"
 import { MessageSquare, Phone, MapPin, Mail, Clock, CheckCircle, ArrowRight, Send, Settings, Instagram, Youtube, Wrench } from "lucide-react"
@@ -123,14 +120,10 @@ export function Contact() {
       
       <div className="container mx-auto px-4 relative z-10">
         <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-16">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-900/50 text-yellow-300 text-sm font-medium border border-blue-800 mb-4"
-          >
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-900/50 text-yellow-300 text-sm font-medium border border-blue-800 mb-4">
             <Send className="w-4 h-4" />
             Contacto directo al taller
-          </motion.span>
+          </span>
           <h2 className="text-4xl lg:text-5xl font-bold leading-tight">
             ¿Listo para resolver tu <span className="bg-gradient-to-r from-blue-400 via-yellow-400 to-blue-300 bg-clip-text text-transparent">transmisión</span>?
           </h2>

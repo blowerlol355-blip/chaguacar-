@@ -1,11 +1,8 @@
-"use client"
-
-import { motion } from "framer-motion"
 import { Card, CardContent } from "@/components/ui/card"
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/animations"
 import { MapPin, Building2, Clock, Users, Star, Trophy, Target, Heart, Settings, Shield, Wrench, Truck, Phone, MessageSquare, Instagram, Youtube, Award, Cpu, HardDrive } from "lucide-react"
 import { TikTokIcon } from "@/components/icons/TikTok"
-import { cn } from "@/lib/utils"
+import { MapEmbed } from "./MapEmbed"
 
 const stats = [
   { value: "26.1K+", label: "Seguidores en Instagram", icon: Instagram },
@@ -49,14 +46,10 @@ export function About() {
       
       <div className="container mx-auto px-4 relative z-10">
         <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-16">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-900 text-sm font-medium border border-blue-200 mb-4"
-          >
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-900 text-sm font-medium border border-blue-200 mb-4">
             <Building2 className="w-4 h-4" />
             Conoce Chaguacars Express
-          </motion.span>
+          </span>
           <h2 className="text-4xl lg:text-5xl font-bold text-white leading-tight">
             Más de una década <span className="bg-gradient-to-r from-blue-400 via-yellow-400 to-blue-300 bg-clip-text text-transparent">especializados solo en transmisiones automáticas</span>
           </h2>
@@ -72,14 +65,9 @@ export function About() {
                     <div className="w-16 h-16 lg:w-20 lg:h-20 bg-gradient-to-br from-blue-900 to-yellow-600 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                       <stat.icon className="w-8 h-8 lg:w-10 lg:h-10 text-white" />
                     </div>
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.2 }}
-                      className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-blue-900 to-yellow-600 bg-clip-text text-transparent"
-                    >
+                    <div className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-blue-900 to-yellow-600 bg-clip-text text-transparent">
                       {stat.value}
-                    </motion.div>
+                    </div>
                     <p className="mt-2 text-gray-600 font-medium">{stat.label}</p>
                   </div>
                 </Card>
@@ -124,13 +112,7 @@ export function About() {
               <div className="space-y-4">
                 <Card className="overflow-hidden relative">
                   <div className="aspect-video relative overflow-hidden">
-                    <iframe
-                      src={locationInfo.mapsEmbedUrl}
-                      className="absolute inset-0 w-full h-full border-0"
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      title="Ubicación de Chaguacars Express"
-                    />
+                    <MapEmbed />
                   </div>
                   <CardContent className="p-6">
                     <div className="flex items-center gap-3 mb-4">

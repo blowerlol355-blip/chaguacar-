@@ -67,7 +67,7 @@
   --color-ring: hsl(var(--ring));
   --radius: var(--radius);
   --font-sans: var(--font-inter);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 * {
@@ -268,4 +268,102 @@ html {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
+}
+/* ==========================================================================
+   Revelado al hacer scroll.
+   Reemplaza a framer-motion. Toda la animacion ocurre en CSS; el JavaScript
+   solo agrega la clase .is-visible cuando el elemento entra en pantalla,
+   usando un unico IntersectionObserver compartido.
+
+   Las reglas cuelgan de .js, una clase que un script minimo pone en <html>.
+   Si el JavaScript no carga, la clase nunca aparece y todo el contenido se ve
+   normal: nada queda invisible ni para el usuario ni para Google.
+   ========================================================================== */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 0px), 0)
+    rotate(var(--reveal-rotate, 0deg));
+  transition:
+    opacity 700ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 700ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal="up"] { --reveal-y: 50px; }
+.js [data-reveal="down"] { --reveal-y: -50px; }
+.js [data-reveal="left"] { --reveal-x: 50px; }
+.js [data-reveal="right"] { --reveal-x: -50px; }
+.js [data-reveal="item"] { --reveal-y: 20px; }
+.js [data-reveal="scale"] { --reveal-y: 0px; }
+.js [data-reveal="drive"] { --reveal-x: -60px; --reveal-rotate: -6deg; }
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/*
+  Cascada. StaggerContainer publica el paso y el retraso inicial como variables
+  y aqui se le asigna a cada hijo su turno segun su posicion. Al resolverse todo
+  en CSS, el contenedor no necesita ejecutar JavaScript ni tocar a sus hijos.
+*/
+.js [data-stagger] > *:nth-child(1) { --reveal-delay: var(--stagger-start, 100ms); }
+.js [data-stagger] > *:nth-child(2) { --reveal-delay: calc(var(--stagger-start, 100ms) + var(--stagger-step, 100ms) * 1); }
+.js [data-stagger] > *:nth-child(3) { --reveal-delay: calc(var(--stagger-start, 100ms) + var(--stagger-step, 100ms) * 2); }
+.js [data-stagger] > *:nth-child(4) { --reveal-delay: calc(var(--stagger-start, 100ms) + var(--stagger-step, 100ms) * 3); }
+.js [data-stagger] > *:nth-child(5) { --reveal-delay: calc(var(--stagger-start, 100ms) + var(--stagger-step, 100ms) * 4); }
+.js [data-stagger] > *:nth-child(6) { --reveal-delay: calc(var(--stagger-start, 100ms) + var(--stagger-step, 100ms) * 5); }
+.js [data-stagger] > *:nth-child(7) { --reveal-delay: calc(var(--stagger-start, 100ms) + var(--stagger-step, 100ms) * 6); }
+.js [data-stagger] > *:nth-child(8) { --reveal-delay: calc(var(--stagger-start, 100ms) + var(--stagger-step, 100ms) * 7); }
+.js [data-stagger] > *:nth-child(9) { --reveal-delay: calc(var(--stagger-start, 100ms) + var(--stagger-step, 100ms) * 8); }
+.js [data-stagger] > *:nth-child(10) { --reveal-delay: calc(var(--stagger-start, 100ms) + var(--stagger-step, 100ms) * 9); }
+.js [data-stagger] > *:nth-child(11) { --reveal-delay: calc(var(--stagger-start, 100ms) + var(--stagger-step, 100ms) * 10); }
+/* A partir del duodecimo la espera ya seria molesta: entran todos juntos. */
+.js [data-stagger] > *:nth-child(n + 12) { --reveal-delay: calc(var(--stagger-start, 100ms) + var(--stagger-step, 100ms) * 11); }
+
+/* Con movimiento reducido el contenido aparece de una vez, sin desplazamiento. */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Sacudida del icono al pasar el cursor, antes hecha con framer-motion. */
+@keyframes wrench-shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-10deg); }
+}
+
+.hover-wrench:hover {
+  animation: wrench-shake 0.5s ease-in-out;
+}
+
+/* Latido suave de escala, antes hecho con framer-motion. */
+@keyframes scale-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.animate-scale-pulse {
+  animation: scale-pulse 3s ease-in-out infinite;
+}
+
+/*
+  Las animaciones de entrada con retraso (animate-slide-up, animate-scale-in,
+  animate-slide-right) arrancan desde opacidad 0. Si el elemento tiene un
+  animation-delay, durante ese lapso quedaria invisible. Con "both" el elemento
+  toma el estado inicial del fotograma desde ya y conserva el final al terminar.
+*/
+.animate-slide-up,
+.animate-slide-down,
+.animate-slide-left,
+.animate-slide-right,
+.animate-scale-in,
+.animate-fade-in {
+  animation-fill-mode: both;
 }

@@ -1,6 +1,3 @@
-"use client"
-
-import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ScrollReveal, StaggerContainer, StaggerItem, RotatingGear } from "@/components/animations"
 import { Settings, Wrench, Truck, CheckCircle, Search, RotateCcw, Truck as TruckIcon, Award, Shield, Zap, Cpu, HardDrive } from "lucide-react"
@@ -88,20 +85,21 @@ export function Services() {
 
       <div className="container mx-auto px-4 relative z-10">
         <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-16">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-900 text-sm font-medium border border-blue-200 mb-4"
-          >
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-900 text-sm font-medium border border-blue-200 mb-4">
             <Settings className="w-4 h-4" />
             Nuestros servicios especializados
-          </motion.span>
+          </span>
+          {/*
+            En un sitio de una sola página, cada H2 le dice a Google de qué
+            trata ese tramo. Este llevaba solo "transmisión automática", sin
+            ciudad, así que no competía por la búsqueda que importa.
+          */}
           <h2 className="text-4xl lg:text-5xl font-bold text-white leading-tight">
-            Soluciones integrales para tu <span className="bg-gradient-to-r from-blue-400 via-yellow-400 to-blue-300 bg-clip-text text-transparent">transmisión automática</span>
+            Reparación de <span className="bg-gradient-to-r from-blue-400 via-yellow-400 to-blue-300 bg-clip-text text-transparent">cajas automáticas</span> en Caracas
           </h2>
           <p className="mt-4 text-lg text-gray-300">
-            Diagnóstico preciso, reparación certificada y reemplazo garantizado para todas las marcas
+            Diagnóstico computarizado, reparación certificada y reemplazo de transmisiones
+            automáticas con garantía escrita, para todas las marcas.
           </p>
         </ScrollReveal>
 
@@ -128,16 +126,14 @@ export function Services() {
                     <p className="text-gray-600 mb-4">{service.desc}</p>
                     <ul className="space-y-2 mb-6">
                       {service.features.map((feature, i) => (
-                        <motion.li
+                        <li
                           key={feature}
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: 0.3 + i * 0.1 }}
-                          className="flex items-center gap-2 text-sm text-gray-600 group-hover:text-gray-900 transition-colors"
+                          style={{ animationDelay: `${300 + i * 100}ms` }}
+                          className="flex items-center gap-2 text-sm text-gray-600 group-hover:text-gray-900 transition-colors animate-slide-right"
                         >
                           <CheckCircle className="w-4 h-4 text-yellow-600 flex-shrink-0" />
                           {feature}
-                        </motion.li>
+                        </li>
                       ))}
                     </ul>
                   </CardContent>
@@ -179,15 +175,13 @@ export function Services() {
               </h3>
               <div className="flex flex-wrap justify-center gap-3">
                 {brands.map((brand, index) => (
-                  <motion.span
+                  <span
                     key={brand}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.1 + index * 0.05, duration: 0.4 }}
-                    className="px-5 py-2 bg-yellow-500/10 backdrop-blur-sm border border-yellow-500/20 rounded-full text-sm font-medium hover:bg-yellow-500/20 hover:border-yellow-500/40 transition-all duration-300 cursor-default"
+                    style={{ animationDelay: `${100 + index * 50}ms` }}
+                    className="px-5 py-2 bg-yellow-500/10 backdrop-blur-sm border border-yellow-500/20 rounded-full text-sm font-medium hover:bg-yellow-500/20 hover:border-yellow-500/40 transition-all duration-300 cursor-default animate-scale-in"
                   >
                     {brand}
-                  </motion.span>
+                  </span>
                 ))}
               </div>
             </div>
@@ -203,12 +197,10 @@ export function Services() {
               </h3>
               <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
                 {processSteps.map((step, index) => (
-                  <motion.div
+                  <div
                     key={step.step}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 + index * 0.1 }}
-                    className="relative text-center group"
+                    style={{ animationDelay: `${100 + index * 100}ms` }}
+                    className="relative text-center group animate-slide-up"
                   >
                     <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-blue-900 to-yellow-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                       <step.icon className="w-7 h-7 text-white" />
@@ -222,7 +214,7 @@ export function Services() {
                     {index < processSteps.length - 1 && (
                       <div className="absolute top-8 right-0 w-full lg:w-[calc(50%+1.5rem)] h-0.5 bg-gradient-to-r from-blue-900 to-yellow-600 hidden lg:block" />
                     )}
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>

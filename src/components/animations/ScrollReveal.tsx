@@ -1,98 +1,74 @@
 "use client"
 
 import React from "react"
-import { motion, HTMLMotionProps } from "framer-motion"
-import { scrollReveal, getScrollRevealVariants } from "@/lib/animations"
+import { Reveal, RevealProps } from "./reveal"
 import { cn } from "@/lib/utils"
 
-interface ScrollRevealProps extends HTMLMotionProps<"div"> {
+/**
+ * Primitivas que SI necesitan JavaScript, porque tienen que detectar cuando el
+ * elemento entra en pantalla. Son las unicas de esta carpeta marcadas como
+ * componentes de cliente.
+ *
+ * Reciben su contenido por `children`. Cuando una seccion de servidor los usa,
+ * ese contenido se sigue renderizando en el servidor: al navegador solo baja el
+ * codigo del envoltorio, no el de todo lo que envuelve.
+ */
+
+interface ScrollRevealProps extends Omit<RevealProps, "reveal"> {
   direction?: "up" | "down" | "left" | "right"
-  delay?: number
-  className?: string
-  once?: boolean
 }
 
+/** Aparece desplazandose desde la direccion indicada. */
 export function ScrollReveal({
   children,
   direction = "up",
   delay = 0,
   className,
   once = true,
-  style,
   ...props
 }: ScrollRevealProps) {
   return (
-    <motion.div
-      variants={getScrollRevealVariants(direction, delay)}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once, margin: "-50px" }}
+    <Reveal
+      reveal={direction}
+      delay={delay}
+      once={once}
       className={cn(className)}
-      style={style}
       {...props}
     >
       {children}
-    </motion.div>
+    </Reveal>
   )
 }
 
-export function ScrollRevealText({
+/** Elemento de una cascada: entra desde abajo con un desplazamiento corto. */
+export function StaggerItem({
+  children,
+  delay = 0,
+  className,
+  ...props
+}: Omit<RevealProps, "reveal">) {
+  return (
+    <Reveal reveal="item" delay={delay} className={cn(className)} {...props}>
+      {children}
+    </Reveal>
+  )
+}
+
+/** Entrada lateral con ligera rotacion, como un carro entrando al taller. */
+export function DriveInReveal({
   children,
   delay = 0,
   className,
   once = true,
-  ...props
-}: Omit<ScrollRevealProps, "direction">) {
+}: {
+  children: React.ReactNode
+  delay?: number
+  className?: string
+  once?: boolean
+}) {
   return (
-    <motion.div
-      variants={scrollReveal}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once, margin: "-50px" }}
-      className={cn(className)}
-      style={{ ...props.style, transitionDelay: `${delay}s` }}
-      {...props}
-    >
+    <Reveal reveal="drive" delay={delay} once={once} className={cn(className)}>
       {children}
-    </motion.div>
-  )
-}
-
-export function ScrollRevealStagger({
-  children,
-  delay = 0,
-  stagger = 0.1,
-  className,
-  once = true,
-  direction = "up",
-  ...props
-}: ScrollRevealProps & { stagger?: number }) {
-  const childrenArray = Array.isArray(children) ? children : [children]
-  const validChildren = childrenArray.filter(
-    (child): child is React.ReactElement<any> => React.isValidElement(child)
-  )
-
-  return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0 },
-        visible: {
-          opacity: 1,
-          transition: { staggerChildren: stagger, delayChildren: delay }
-        }
-      }}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once, margin: "-50px" }}
-      className={cn(className)}
-      {...props}
-    >
-      {validChildren.map((child, index) => 
-        React.cloneElement(child, { 
-          variants: getScrollRevealVariants(direction, index * stagger),
-          style: { ...((child.props.style as React.CSSProperties) || {}), opacity: 0 }
-        })
-      )}
-    </motion.div>
+    </Reveal>
   )
 }

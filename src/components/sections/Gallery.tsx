@@ -1,7 +1,4 @@
-"use client"
-
 import Image from "next/image"
-import { motion } from "framer-motion"
 import { ScrollReveal, StaggerContainer, StaggerItem, DriveInReveal, RotatingGear, WrenchTighten } from "@/components/animations"
 import { Wrench, Camera, Droplet } from "lucide-react"
 
@@ -31,17 +28,12 @@ export function Gallery() {
 
       <div className="container mx-auto px-4 relative z-10">
         <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-16">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-900 text-sm font-medium border border-blue-200 mb-4"
-          >
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-900 text-sm font-medium border border-blue-200 mb-4">
             <Camera className="w-4 h-4" />
             Fotos reales del taller
-          </motion.span>
+          </span>
           <h2 className="text-4xl lg:text-5xl font-bold text-white leading-tight">
-            Trabajos <span className="bg-gradient-to-r from-blue-400 via-yellow-400 to-blue-300 bg-clip-text text-transparent">reales</span>, sin poses
+            Transmisiones automáticas que hemos reparado, <span className="bg-gradient-to-r from-blue-400 via-yellow-400 to-blue-300 bg-clip-text text-transparent">sin poses</span>
           </h2>
           <p className="mt-4 text-lg text-gray-300">
             Placas cubiertas por privacidad de nuestros clientes. El trabajo, tal como sale del taller.

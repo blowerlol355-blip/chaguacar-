@@ -1,4 +1,4 @@
-import { Header, Hero, Services, Gallery, About, Contact, InstagramFeed, Footer } from "@/components/sections"
+import { Header, Hero, Services, Symptoms, Gallery, About, Contact, Faq, InstagramFeed, Footer } from "@/components/sections"
 
 export default function Home() {
   return (
@@ -6,9 +6,11 @@ export default function Home() {
       <Header />
       <Hero />
       <Services />
+      <Symptoms />
       <Gallery />
       <About />
       <Contact />
+      <Faq />
       <InstagramFeed />
       <Footer />
     </div>
