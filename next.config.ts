@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // --- GitHub Pages: exportacion estatica ---
+  // Genera HTML/CSS/JS puros que cualquier servidor de archivos puede servir.
+  output: "export",
+  // La carpeta de salida se llama "dist" para no confundirla con ".next".
+  distDir: "dist",
+
   experimental: {
     webpackBuildWorker: true,
     // Los iconos de lucide-react se importan de a uno en vez de arrastrar el
@@ -10,30 +16,10 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ['192.168.1.159', 'localhost'],
 
   images: {
-    // AVIF primero y WebP como respaldo. Sobre las fotos del taller esto
-    // recorta el peso de cada imagen a una fraccion del JPEG original,
-    // sin tocar los archivos fuente.
-    formats: ["image/avif", "image/webp"],
-    // Un ano de cache para las imagenes ya optimizadas.
-    minimumCacheTTL: 31536000,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**.googleapis.com",
-      },
-      {
-        protocol: "https",
-        hostname: "**.google.com",
-      },
-      {
-        protocol: "https",
-        hostname: "maps.googleapis.com",
-      },
-      {
-        protocol: "https",
-        hostname: "maps.gstatic.com",
-      },
-    ],
+    // La optimizacion de imagenes del servidor no existe en un hosting estatico.
+    // Con unoptimized: true, next/image renderiza un <img> normal sin pasar
+    // por /_next/image.
+    unoptimized: true,
   },
 };
 

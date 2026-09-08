@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next"
 import { SITE_URL } from "@/lib/business"
 
+export const dynamic = "force-static"
+
 /**
  * Archivo robots. Next lo sirve en /robots.txt.
  *

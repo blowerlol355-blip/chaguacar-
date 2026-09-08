@@ -73,6 +73,14 @@ export const metadata: Metadata = {
     // El archivo public/og-image.jpg que se usaba antes era un SVG renombrado
     // a .jpg, formato que ninguna red social acepta, asi que los enlaces se
     // compartian sin imagen.
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Chaguacars Express — Taller de cajas automáticas en Caracas",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -80,6 +88,7 @@ export const metadata: Metadata = {
     description:
       "Diagnóstico, reparación y reemplazo de transmisiones automáticas en Caracas. Garantía escrita de 12 meses.",
     creator: "@chaguacarsexpress",
+    images: ["/og-image.jpg"],
   },
   // La verificacion de Google se activa cuando reclames la propiedad en Search
   // Console: pega ahi el codigo real. Antes habia un texto de relleno

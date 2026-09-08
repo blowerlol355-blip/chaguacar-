@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next"
 import { SITE_URL } from "@/lib/business"
 
+export const dynamic = "force-static"
+
 /**
  * Mapa del sitio. Next lo sirve en /sitemap.xml.
  *
